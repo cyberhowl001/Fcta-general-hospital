@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Doctor Signup - Zeeland Hospital</title>
+   <link rel="stylesheet" href="./output.css">
+  <link rel="stylesheet" href="./style.css">
+  <style>
+                                        
+                                                          
+    h2 {
+      color: blue;
+    }
+ 
+    button {
+      padding: 12px;
+      font-size: 16px;
+      background-color: whitesmoke;
+      color: blue;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background-color: #619fcf;
+    }
+    input, button {                                                          
+
+ 
+      padding: 10px;
+      margin: 8px 0;
+    }
+  </style>
+</head>
+<body class="bg-blue-300 w-full  h-full p-[20px]">
+  <h2 class="text-2xl font-bold">Doctor Signup</h2>
+
+  <div class="w-full h-full p-[10px] text-white">
+   
+ 
+  <form class="p-[30px]" id="signupForm">
+    <input  class="w-full p-[10px] rounded-[20px] h-[50px] border-2 border-black" type="text" id="name" placeholder="Full Name" required>
+    <input  class="w-full p-[10px] rounded-[20px] h-[50px] border-2 border-black" type="email" id="email" placeholder="Email" required>
+    <input  class="w-full p-[10px] rounded-[20px] h-[50px] border-2 border-black" type="password" id="password" placeholder="Password" required>
+    <button  class="w-full p-[10px] font-bold  rounded-[20px] h-[50px] text-[20px] border-2 border-black" type="submit">Register</button>
+  
+            <div class="w-full h-[50px] bg-green-400  flex justify-center items-center">
+<a href="Emergency.html">
+      <h6 class="text-white font-bold ">
+ Emergency Contact               
+</h6>
+</a>
+    </div>
+  </form>
+  <p id="response"></p>
+
+
+   </div>
+  <script>
+    const backendUrl = "https://zeeland-hospital-backend-2.onrender.com";
+
+    document.getElementById("signupForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const payload = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        password: document.getElementById("password").value
+      };
+
+      try {
+        const res = await fetch(${backendUrl}/api/registerDoctor, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+        if (res.ok) {
+          localStorage.setItem("doctorEmail", payload.email);
+          window.location.href = "doctor-dashboard.html";
+        } else {
+          document.getElementById("response").innerText = data.message || "Signup failed.";
+        }
+      } catch (err) {
+        document.getElementById("response").innerText = "❌ Error connecting to server.";
+      }
+    });
+  </script>
+
+   <script src="index.js"></script>
+</body>
+</html>
